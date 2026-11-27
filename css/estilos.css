@@ -1,0 +1,320 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  color: #000000;
+  background: #86BE81;
+  line-height: 1.65;
+}
+
+h1, h2, h3 { line-height: 1.2; }
+h1 { font-size: 2.7rem; margin: 0 0 1rem; }
+h2 { font-size: 2rem; margin-top: 0; }
+h3 { font-size: 1.2rem; }
+
+a { color: #000000; text-underline-offset: 4px; }
+
+a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 3px solid #000000; outline-offset: 4px;
+}
+
+img, video { max-width: 100%; height: auto; display: block; }
+
+.contenedor { width: 92%; max-width: 1120px; margin: 0 auto; }
+.seccion { padding: 3.5rem 0; }
+.fondo { background: #d0ffb5; }
+.etiqueta { font-weight: bold; font-size: .9rem; text-transform: uppercase; letter-spacing: .08em; }
+
+.cabecera {
+  background: white;
+  border-bottom: 1px solid #dfcbb7;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 4px 18px #59362210;
+}
+
+.barra {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 1rem; flex-wrap: wrap; padding: 1rem 0;
+}
+
+.marca { font-size: 1.4rem; font-weight: bold; text-decoration: none; }
+
+.menu {
+  display: flex; flex-wrap: wrap; align-items: center;
+  gap: .3rem; list-style: none; margin: 0; padding: 0;
+}
+
+.menu a, summary { display: block; padding: .65rem .8rem; color: #000000; cursor: pointer; text-decoration: none;}
+.menu a:hover, summary:hover { background: #0D9800; color: white; border-radius: .4rem; }
+
+section[id], main[id] { scroll-margin-top: 130px; }
+
+.desplegable { position: relative; }
+summary { list-style: revert; }
+.submenu {
+  position: absolute; top: 100%; left: 0; width: 230px;
+  padding: .5rem; margin: .3rem 0 0; list-style: none;
+  background: white; border: 1px solid #000000;
+  border-radius: .5rem; box-shadow: 0 8px 20px #59362220; z-index: 10;
+}
+
+.dos-columnas {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.5rem; align-items: center;
+}
+.dos-columnas > * { min-width: 0; }
+
+.hero { padding-top: 4rem; padding-bottom: 4rem; }
+.foto { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 2rem .8rem 2.5rem 1rem; }
+
+.boton {
+  display: inline-block; padding: .8rem 1.1rem;
+  background: #0D9800; color: white; border: 0; border-radius: .45rem;
+  font: inherit; font-weight: bold; text-decoration: none; cursor: pointer;
+}
+.boton:hover { background: #11742e; }
+.enlace { display: inline-block; margin: .8rem; }
+
+.tarjetas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.tarjeta { padding: 1.5rem; border: 1px solid #86BE81; border-radius: .7rem; background: white; }
+.numero { font-weight: bold; }
+
+.galeria { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
+figure { margin: 0; }
+.galeria img { border-radius: .6rem; margin-bottom: .5rem;}
+blockquote { font-size: 1.35rem; font-style: italic; }
+cite { display: block; font-size: 1rem; margin-top: 0.5rem; font-weight: bold;}
+
+.orientador { border: 1px solid #000000; border-radius: .6rem; padding: 1.5rem; background: white; }
+legend { font-weight: bold; padding: 0 .5rem; }
+.orientador > label { display: inline-block; margin: .4rem 1rem .4rem 0; padding: .4rem; cursor: pointer; }
+.orientador > input:checked + label { background: #11742e; color: white; border-radius: .3rem; }
+
+.resultados { background: #f9f9f9; padding: 1.5rem; border-radius: .5rem; margin-top: 1rem; }
+.respuesta { display: none; }
+
+/* Control del simulador modificado para reciclaje */
+#plastico:checked ~ .resultados .plastico,
+#carton:checked ~ .resultados .carton,
+#electronico:checked ~ .resultados .electronico {
+  display: block;
+}
+
+.formulario {
+  display: grid; gap: .6rem; background: white;
+  border: 1px solid #86BE81; padding: 1.5rem; border-radius: .7rem;
+}
+.formulario > label { font-weight: bold; }
+input[type="text"], input[type="email"], input[type="tel"], select, textarea {
+  width: 100%; padding: .7rem; border: 1px solid #000000; border-radius: .3rem; font: inherit;
+}
+
+.video { width: 100%; aspect-ratio: 16 / 9; border: 0; margin-top: 1rem; }
+.confirmacion { max-width: 760px; margin: 0 auto; }
+
+.pie { background: #0D9800; color: white; padding: 2rem 0; }
+.pie a { color: white; }
+.redes { display: flex; gap: 1.2rem; margin: 1rem 0;}
+
+/* =========================================================
+   ESTILOS PARA MENÚ HAMBURGUESA
+   ========================================================= */
+.boton-menu {
+  display: none; /* Se oculta por defecto en pantallas grandes */
+  background: transparent;
+  border: 2px solid #0D9800;
+  color: #000000;
+  padding: 0.4rem 0.8rem;
+  border-radius: 0.4rem;
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+  align-items: center;
+  gap: 0.4rem;
+}
+.boton-menu:hover {
+  background: #f4fbf2;
+}
+
+@media (max-width: 900px) {
+  .tarjetas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  h1 { font-size: 2.2rem; }
+}
+
+@media (max-width: 600px) {
+  .dos-columnas, .tarjetas, .galeria { grid-template-columns: 1fr; }
+  section[id], main[id] { scroll-margin-top: 190px; }
+  h1 { font-size: 1.9rem; }
+
+  /* 1. Mostramos el botón en celulares usando Flexbox */
+  .boton-menu {
+    display: flex; 
+  }
+
+  /* 2. Controlamos la visibilidad de la navegación usando el atributo [hidden] que inyecta nuestro JS */
+  #navegacion[hidden] {
+    display: none;
+  }
+
+  /* 3. Posicionamos la navegación para que ocupe todo el ancho debajo de la barra */
+  #navegacion {
+    width: 100%;
+    background: white;
+    position: absolute;
+    top: 100%; /* Cae justo debajo del header */
+    left: 0;
+    border-top: 1px solid #dfcbb7;
+    box-shadow: 0 10px 20px #59362220;
+    padding-bottom: 1rem;
+  }
+
+  /* 4. Convertimos el menú en una columna (sobrescribimos estilos previos) */
+  .menu { 
+    flex-direction: column; 
+    align-items: stretch; 
+  }
+
+  /* 5. Agrandamos el área de toque de los enlaces para móviles */
+  .menu a, summary {
+    padding: 1rem 1.5rem;
+    border-radius: 0;
+    border-bottom: 1px solid #f0f0f0;
+  }
+
+  /* 6. Hacemos que el submenú de 'Servicios' empuje el contenido hacia abajo en lugar de flotar */
+  .submenu { 
+    position: static; 
+    width: 100%; 
+    max-width: 100%;
+    box-shadow: none;
+    border: none;
+    background: #f4fbf2;
+    padding-left: 2.5rem;
+    border-radius: 0;
+  }
+}
+
+/* =========================================================
+   ESTILOS PARA US-002: GUÍA INTERACTIVA "QUÉ RECICLAMOS"
+   ========================================================= */
+
+/* Cuadrícula adaptable para las 4 tarjetas de materiales */
+.tarjetas-cuatro {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+}
+
+/* Efecto visual al pasar el cursor o enfocar la tarjeta */
+.tarjeta-material {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  cursor: pointer;
+}
+
+.tarjeta-material:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px #0000001f;
+}
+
+/* Estado cuando la tarjeta está desplegada */
+.tarjeta-material.activa {
+  border: 2px solid #0D9800;
+  box-shadow: 0 8px 20px #00000026;
+}
+
+.boton-guia {
+  width: 100%;
+  margin-top: 0.5rem;
+  text-align: center;
+}
+
+/* Panel desplegable (acordeón) */
+.panel-guia {
+  margin-top: 1.2rem;
+  padding-top: 1rem;
+  border-top: 2px dashed #86BE81;
+}
+
+.panel-guia h4 {
+  margin: 0 0 0.8rem;
+  font-size: 1.05rem;
+}
+
+/* Lista gráfica de los 3 pasos */
+.lista-pasos {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.2rem;
+  display: grid;
+  gap: 0.65rem;
+}
+
+.lista-pasos li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: #f4fbf2;
+  border: 1px solid #86BE81;
+  padding: 0.65rem 0.8rem;
+  border-radius: 0.5rem;
+}
+
+.icono-paso {
+  font-size: 1.5rem;
+  background: #d0ffb5;
+  width: 2.4rem;
+  height: 2.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* Bloque de advertencia en rojo para elementos "No aceptados" */
+.caja-no-aceptados {
+  background: #fff5f5;
+  border: 1px solid #d93025;
+  border-left: 5px solid #d93025;
+  border-radius: 0.5rem;
+  padding: 0.85rem 1rem;
+}
+
+.titulo-alerta {
+  margin: 0 0 0.5rem;
+  font-weight: bold;
+  color: #b31412;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.lista-no-aceptados {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.lista-no-aceptados li {
+  color: #7a1c1c;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.45rem;
+}
+
+.icono-cruz {
+  color: #d93025;
+  font-weight: bold;
+  flex-shrink: 0;
+}
+
+@media (max-width: 600px) {
+  .tarjetas-cuatro {
+    grid-template-columns: 1fr;
+  }
+}
