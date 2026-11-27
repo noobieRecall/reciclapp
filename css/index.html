@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inicio | Reciclap</title>
+  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="icon" type="image/svg+xml" href="iconos/logo.svg">
+  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="icon" type="image/svg+xml" href="iconos/logo.svg">
+  <!-- Vinculación del script con defer -->
+  <script src="js/guia.js" defer></script>
+  <script src="js/menu.js" defer></script>
+</head>
+</head>
+<body>
+
+<header class="cabecera">
+  <div class="contenedor barra">
+    <a class="marca" href="index.html"><img src="iconos/logo.svg" alt="" width="42" height="42">Reciclap</a>
+    
+    <!-- NUEVO: Botón hamburguesa (oculto por defecto para accesibilidad) -->
+    <button type="button" id="boton-menu" class="boton-menu" aria-expanded="false" aria-controls="navegacion" aria-label="Abrir menú" hidden>
+      <span aria-hidden="true">☰</span>
+      <span id="texto-menu">Menú</span>
+    </button>
+
+    <!-- NUEVO: Agregamos id="navegacion" -->
+    <nav id="navegacion" aria-label="Navegación principal">
+      <ul class="menu">
+        <li><a href="#que-reciclamos">Qué reciclamos</a></li>
+        <li><a href="#orientador">Reciclar</a></li>
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#nosotros">Nosotros</a></li>
+        <li>
+          <!-- NUEVO: Agregamos id="servicios-submenu" (reemplaza al #resolver de tu JS de ejemplo) -->
+          <details id="servicios-submenu" class="desplegable">
+            <summary>Servicios</summary>
+            <ul class="submenu">
+              <li><a href="#servicios">Nuestros servicios</a></li>
+              <li><a href="#proyectos">Proyectos</a></li>
+            </ul>
+          </details>
+        </li>
+        <li><a href="#galeria">Galería</a></li>
+        <li><a href="#testimonios">Testimonios</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+  <!-- INICIO -->
+  <section id="inicio" class="hero contenedor dos-columnas" aria-labelledby="titulo">
+    <div>
+      <p class="etiqueta">ODS 13: Acción por el Clima</p>
+      <h1 id="titulo">Bienvenidos a Reciclap</h1>
+      <p>Promovemos la acción climática y la reducción de la huella de carbono a través de una gestión integral y eficiente del reciclaje urbano, impulsando el cumplimiento del ODS 13 en nuestras comunidades.</p>
+      <a class="boton" href="#orientador">Clasificar residuo</a>
+      <a class="enlace" href="recursos.html">Conocer la iniciativa</a>
+    </div>
+    <figure class="postal">
+      <!-- Imagen original del index.html de base -->
+      <img class="foto" src="imagenes/reciclando.png" alt="Personas juntas en reciclaje" width="1000" height="667">
+      <figcaption>En unión por un planeta mejor.</figcaption>
+    </figure>
+  </section>
+
+  <!-- NOSOTROS -->
+  <section id="nosotros" class="seccion fondo">
+    <div class="contenedor dos-columnas">
+      <!-- Imagen restaurada de actividad.html -->
+      <img class="foto" src="imagenes/reciclaje.jpg" alt="Equipo de la organización promoviendo el reciclaje y la acción climática" width="1000" height="667" loading="lazy">
+      <div>
+        <p class="etiqueta">Quiénes somos</p>
+        <h2>Nuestra Organización</h2>
+        <p>Somos una organización que promueve iniciativas vinculadas con el ODS 13 (Acción por el Clima). Nuestro propósito es reducir la cantidad de residuos que terminan en botaderos a cielo abierto, evitando la descomposición contaminante y la emisión de gases de efecto invernadero mediante el acopio y reciclaje formal.</p>
+        <h3>Nuestra misión</h3>
+        <p>Facilitar y movilizar a ciudadanos, condominios y empresas hacia prácticas sostenibles de segregación en la fuente, disminuyendo el impacto ambiental y fomentando una cultura de adaptación frente a la crisis climática.</p>
+        <h3>Nuestra visión</h3>
+        <p>Ser una plataforma líder en la gestión de residuos urbanos y en la sensibilización comunitaria en el Perú al 2030, contribuyendo a ciudades limpias, circulares y con bajas emisiones de carbono.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICIOS -->
+  <section id="servicios" class="seccion contenedor">
+    <div class="dos-columnas" style="margin-bottom: 2rem;">
+      <div>
+        <p class="etiqueta">Soluciones a medida</p>
+        <h2>Servicios</h2>
+        <p>Ofrecemos servicios de recolección de residuos reciclables de acuerdo al tipo de orga y que se busca reciclar.</p>
+      </div>
+      <!-- Imagen restaurada de actividad.html -->
+      <img src="imagenes/basura.jpg" alt="Prestación de servicios" class="foto" style="aspect-ratio: auto; height: 300px;">
+    </div>
+    <div class="tarjetas">
+      <article class="tarjeta">
+        <span class="numero">01 / Oficinas</span>
+        <h3>Puntos limpios</h3>
+        <p>Un sistema simple para separar residuos sin interrumpir la rutina de tu equipo: Puntos limpios, Retiro programado, Reporte de impacto.</p>
+      </article>
+      <article class="tarjeta">
+        <span class="numero">02 / Edificios</span>
+        <h3>Gestión integral</h3>
+        <p>Gestión integral para áreas comunes, residentes y administración: Diagnóstico inicial, Señalética incluida, Trazabilidad mensual.</p>
+      </article>
+      <article class="tarjeta">
+        <span class="numero">03 / Eventos</span>
+        <h3>Recuperación</h3>
+        <p>Recuperamos los residuos de tu evento antes, durante y después: Plan a medida, Equipo en terreno, Informe de resultados.</p>
+      </article>
+    </div>
+  </section>
+
+<!-- GUÍA VISUAL INTERACTIVA: QUÉ RECICLAMOS (US-002) -->
+  <section id="que-reciclamos" class="seccion contenedor" aria-labelledby="titulo-que-reciclamos">
+    <p class="etiqueta">Guía visual de preparación</p>
+    <h2 id="titulo-que-reciclamos">Qué reciclamos</h2>
+    <p>Haz clic en cada tarjeta para desplegar los 3 pasos de preparación y revisar qué materiales no son aceptados por el recolector.</p>
+
+    <div class="tarjetas tarjetas-cuatro">
+      <!-- Tarjeta 1: Papel -->
+      <article class="tarjeta tarjeta-material" data-material="papel">
+        <span class="numero">01 / Contenedor Azul</span>
+        <h3>📄 Papel y Cartón</h3>
+        <p>Hojas de oficina, cuadernos sin espiral, periódicos, revistas y cajas de cartón limpias.</p>
+        <button type="button" class="boton boton-guia" aria-expanded="false" aria-controls="panel-papel">
+          Ver guía de preparación
+        </button>
+
+        <!-- Panel acordeón oculto por defecto -->
+        <div id="panel-papel" class="panel-guia" hidden>
+          <h4>Pasos de preparación (máx. 3):</h4>
+          <ol class="lista-pasos">
+            <li>
+              <span class="icono-paso" aria-hidden="true">🧹</span>
+              <div><strong>1. Limpia:</strong> Retira grapas, clips metálicos, cintas adhesivas y espirales.</div>
+            </li>
+            <li>
+              <span class="icono-paso" aria-hidden="true">☀️</span>
+              <div><strong>2. Seca:</strong> Asegúrate de que el papel o cartón esté libre de humedad o grasa.</div>
+            </li>
+            <li>
+              <span class="icono-paso" aria-hidden="true">📦</span>
+              <div><strong>3. Aplasta:</strong> Desarma y pliega las cajas para reducir su volumen al entregarlas.</div>
+            </li>
+          </ol>
+
+          <div class="caja-no-aceptados">
+            <p class="titulo-alerta"><span class="icono-cruz" aria-hidden="true">✖</span> No aceptados:</p>
+            <ul class="lista-no-aceptados">
+              <li><span class="icono-cruz" aria-hidden="true">✖</span> Papel higiénico, servilletas o pañuelos usados.</li>
+              <li><span class="icono-cruz" aria-hidden="true">✖</span> Cajas de pizza o cartones manchados con grasa o comida.</li>
+              <li><span class="icono-cruz" aria-hidden="true">✖</span> Papel fotográfico, encerado o recibos térmicos.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- Tarjeta 2: Plástico -->
+      <article class="tarjeta tarjeta-material" data-material="plastico">
+        <span class="numero">02 / Contenedor Amarillo</span>
+        <h3>🧴 Plástico</h3>
+        <p>Botellas de bebidas (PET), envases de champú, detergentes y tapas plásticas.</p>
+        <button type="button" class="boton boton-guia" aria-expanded="false" aria-controls="panel-plastico">
+          Ver guía de preparación
+        </button>
+
+        <div id="panel-plastico" class="panel-guia" hidden>
+          <h4>Pasos de preparación (máx. 3):</h4>
+          <ol class="lista-pasos">
+            <li>
+              <span class="icono-paso" aria-hidden="true">💧</span>
+              <div><strong>1. Limpia:</strong> Vacía el líquido restante y enjuaga ligeramente el interior.</div>
+            </li>
+            <li>
+              <span class="icono-paso" aria-hidden="true">🌬️</span>
+              <div><strong>2. Seca:</strong> Deja escurrir el envase para evitar malos olores en el acopio.</div>
+            </li>
+            <li>
+              <span class="icono-paso" aria-hidden="true">🦶</span>
+              <div><strong>3. Aplasta:</strong> Comprime la botella y coloca la tapa por separado.</div>
+            </li>
+          </ol>
+
+          <div class="caja-no-aceptados">
+            <p class="titulo-alerta"><span class="icono-cruz" aria-hidden="true">✖</span> No aceptados:</p>
+            <ul class="lista-no-aceptados">
+              <li><span class="icono-cruz" aria-hidden="true">✖</span> Envases de tecnopor (poliestireno expandido) o cañitas.</li>
+              <li><span class="icono-cruz" aria-hidden="true">✖</span> Envases de aceites de motor, pinturas o químicos tóxicos.</li>
+              <li><span class="icono-cruz" aria-hidden="true">✖</span> Empaques metalizados de snacks o galletas.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- Tarjeta 3: Vidrio -->
+      <article class="tarjeta tarjeta-material" data-material="vidrio">
+        <span class="numero">03 / Contenedor Verde</span>
+        <h3>🍾 Vidrio</h3>
+        <p>Botellas de jugos, gaseosas, vinos y frascos de conservas o mermeladas.</p>
+        <button type="button" class="boton boton-guia" aria-expanded="false" aria-controls="panel-vidrio">
+          Ver guía de preparación
+        </button>
+
+        <div id="panel-vidrio" class="panel-guia" hidden>
+          <h4>Pasos de preparación (máx. 3):</h4>
+          <ol class="lista-pasos">
+            <li>
+              <span class="icono-paso" aria-hidden="true">🚿</span>
+              <div><strong>1. Limpia:</strong> Retira restos de alimentos o líquidos con un enjuague rápido.</div>
+            </li>
+            <li>
+              <span class="icono-paso" aria-hidden="true">🧻</span>
+              <div><strong>2. Seca:</strong> Escurre los frascos y retira las tapas metálicas o corchos.</div>
+            </li>
+            <li>
+              <span class="icono-paso" aria-hidden="true">🛡️</span>
+              <div><strong>3. Separa seguro:</strong> Entrégalos enteros en una caja o bolsa resistente sin romperlos.</div>
+            </li>
+          </ol>
+
+          <div class="caja-no-aceptados">
+            <p class="titulo-alerta"><span class="icono-cruz" aria-hidden="true">✖</span> No aceptados:</p>
+            <ul class="lista-no-aceptados">
+              <li><span class="icono-cruz" aria-hidden="true">✖</span> Espejos, vidrios de ventanas o parabrisas rotos.</li>
+              <li><span class="icono-cruz" aria-hidden="true">✖</span> Focos, bombillas o tubos fluorescentes.</li>
+              <li><span class="icono-cruz" aria-hidden="true">✖</span> Platos de cerámica, porcelana o vajilla tipo Pyrex.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- Tarjeta 4: Tetra Pak -->
+      <article class="tarjeta tarjeta-material" data-material="tetrapak">
+        <span class="numero">04 / Valorización Multicapa</span>
+        <h3>🧃 Tetra Pak</h3>
+        <p>Cajas multicapa de leche, jugos, néctares, cremas y alimentos líquidos.</p>
+        <button type="button" class="boton boton-guia" aria-expanded="false" aria-controls="panel-tetrapak">
+          Ver guía de preparación
+        </button>
+
+        <div id="panel-tetrapak" class="panel-guia" hidden>
+          <h4>Pasos de preparación (máx. 3):</h4>
+          <ol class="lista-pasos">
+            <li>
+              <span class="icono-paso" aria-hidden="true">🚰</span>
+              <div><strong>1. Limpia:</strong> Enjuaga la caja con un poco de agua y retira el sorbete.</div>
+            </li>
+            <li>
+              <span class="icono-paso" aria-hidden="true">⏳</span>
+              <div><strong>2. Seca:</strong> Sacude el exceso de agua para que no humedezca otros materiales.</div>
+            </li>
+            <li>
+              <span class="icono-paso" aria-hidden="true">📐</span>
+              <div><strong>3. Aplasta:</strong> Despliega las puntas de la caja y aplánala por completo.</div>
+            </li>
+          </ol>
+
+          <div class="caja-no-aceptados">
+            <p class="titulo-alerta"><span class="icono-cruz" aria-hidden="true">✖</span> No aceptados:</p>
+            <ul class="lista-no-aceptados">
+              <li><span class="icono-cruz" aria-hidden="true">✖</span> Cajas con restos de leche descompuesta o líquidos adentro.</li>
+              <li><span class="icono-cruz" aria-hidden="true">✖</span> Sorbetes o envolturas plásticas adheridas al envase.</li>
+              <li><span class="icono-cruz" aria-hidden="true">✖</span> Envases contaminados con pintura, solventes o grasas.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- SIMULADOR INTERACTIVO (ORIENTADOR) -->
+  <section id="orientador" class="seccion fondo">
+    <div class="contenedor">
+      <p class="etiqueta">Simulación · Clasificar residuos</p>
+      <h2>¿Qué deseas reciclar hoy?</h2>
+      <p>Elige un tipo de residuo para recibir indicaciones sobre cómo separarlo correctamente.</p>
+      
+      <fieldset class="orientador">
+        <legend>Tipo de residuo</legend>
+        <input type="radio" name="objeto" id="plastico" checked><label for="plastico">Plástico</label>
+        <input type="radio" name="objeto" id="carton"><label for="carton">Cartón / Papel</label>
+        <input type="radio" name="objeto" id="electronico"><label for="electronico">Electrónicos</label>
+        
+        <div class="resultados">
+          <div class="respuesta plastico">
+            <p class="etiqueta">Contenedor Amarillo</p>
+            <h3>Botellas y envases plásticos</h3>
+            <p>Enjuaga ligeramente el envase y aplástalo para reducir su volumen antes de depositarlo.</p>
+          </div>
+          <div class="respuesta carton">
+            <p class="etiqueta">Contenedor Azul</p>
+            <h3>Papel, cajas y cartón</h3>
+            <p>Asegúrate de que estén secos y sin restos de grasa (como cajas de pizza usadas). Desarma las cajas grandes.</p>
+          </div>
+          <div class="respuesta electronico">
+            <p class="etiqueta">Punto Limpio Especial</p>
+            <h3>RAEE (Residuos de Aparatos Eléctricos)</h3>
+            <p>No los tires a la basura común. Solicita nuestro servicio especial para baterías, cables y dispositivos.</p>
+          </div>
+          <a class="boton" href="#contacto">Solicitar recolección</a>
+        </div>
+      </fieldset>
+    </div>
+  </section>
+
+  <!-- PROYECTOS -->
+  <section id="proyectos" class="seccion contenedor">
+    <div class="dos-columnas" style="margin-bottom: 2rem;">
+      <div>
+        <p class="etiqueta">Iniciativas ODS 13</p>
+        <h2>Proyectos</h2>
+        <p>Buscamos utilizar el reciclaje y la valorización de residuos como nuestra principal estrategia para reducir las emisiones de gases de efecto invernadero. Algunos proyectos vinculados con nuestro objetivo son:</p>
+      </div>
+      <!-- Imagen restaurada de actividad.html -->
+      <img src="imagenes/proyecto.jpg" alt="Apoyando al reciclaje" class="foto" style="aspect-ratio: auto; height: 300px;">
+    </div>
+    <div class="tarjetas">
+      <article class="tarjeta">
+        <h3>Ecointegrados</h3>
+        <p>Dedicados al reciclado de residuos plásticos duros para transformarlos en perfiles de "madera plástica" de alta durabilidad.</p>
+      </article>
+      <article class="tarjeta">
+        <h3>Smart Waste</h3>
+        <p>Optimizar las rutas de recogida selectiva de envases, disminuye drásticamente el consumo de combustibles fósiles y, por ende, las emisiones de carbono del transporte municipal.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- GALERÍA (IMÁGENES Y VIDEOS ORIGINALES RESTAURADOS) -->
+  <section id="galeria" class="seccion fondo">
+    <div class="contenedor">
+      <h2>Galería y Entrevistas</h2>
+      <div class="galeria">
+        <figure>
+          <img src="imagenes/entrevista_1.png" alt="Entrevista 1" loading="lazy">
+          <figcaption><strong>Entrevista 1</strong></figcaption>
+          <video class="video" src="videos/ENTREVISTA_1.mp4" controls></video>
+        </figure>
+        <figure>
+          <img src="imagenes/entrevista_2.png" alt="Entrevista 2" loading="lazy">
+          <figcaption><strong>Entrevista 2</strong></figcaption>
+          <video class="video" src="videos/ENTREVISTA_2.mp4" controls></video>
+        </figure>
+        <figure>
+          <img src="imagenes/entrevista_3.png" alt="Entrevista 3" loading="lazy">
+          <figcaption><strong>Entrevista 3</strong></figcaption>
+          <video class="video" src="videos/ENTREVISTA_3.mp4" controls></video>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIOS -->
+  <section id="testimonios" class="seccion contenedor">
+    <h2>Testimonios</h2>
+    <div class="tarjetas">
+      <blockquote>
+        <p>"Quiero tirar la basura al tacho indicado, pero me desmotiva no encontrarlos."</p>
+        <cite>— Entrevistado 1</cite>
+      </blockquote>
+      <blockquote>
+        <p>"Conozco muy bien el impacto de reciclar, reconozco el impacto que tiene en el medio ambiente."</p>
+        <cite>— Entrevistado 2</cite>
+      </blockquote>
+      <blockquote>
+        <p>"En mi universidad me cuesta encontrar tachos de reciclaje lo que me desmotiva."</p>
+        <cite>— Entrevistado 3</cite>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section id="contacto" class="seccion fondo">
+    <div class="contenedor dos-columnas">
+      <div>
+        <p class="etiqueta">Únete al cambio</p>
+        <h2>Contáctanos</h2>
+        <p>Escríbenos y te ayudamos a proteger tu casa o tu negocio.</p>
+      </div>
+      <form action="confirmacion.html" method="get" class="formulario">
+        <label for="nombre">Nombre completo</label>
+        <input type="text" id="nombre" name="nombre" required placeholder="Ejemplo: Juan Pérez">
+        
+        <label for="correo">Correo electrónico</label>
+        <input type="email" id="correo" name="correo" required placeholder="juan@ejemplo.com">
+        
+        <label for="celular">Celular</label>
+        <input type="tel" id="celular" name="celular" required placeholder="999 999 999">
+        
+        <label for="tipo">Tipo de cliente</label>
+        <select id="tipo" name="tipo" required>
+          <option value="hogar">Hogar</option>
+          <option value="negocio">Negocio</option>
+        </select>
+        
+        <label for="mensaje">Mensaje</label>
+        <textarea id="mensaje" name="mensaje" rows="4" required placeholder="¿Cómo podemos ayudarte?"></textarea>
+        
+        <button type="submit" class="boton">Enviar</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <div class="contenedor">
+    <p><strong>Reciclap</strong> · Acción por el Clima</p>
+    <p>Correo: soporte@Reciclap.org</p>
+    <nav class="redes" aria-label="Redes sociales">
+      <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer"><img src="iconos/facebook.svg" alt="" width="24" height="24">Facebook</a>
+      <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer"><img src="iconos/instagram.svg" alt="" width="24" height="24">Instagram</a>
+      <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer"><img src="iconos/youtube.svg" alt="" width="24" height="24">YouTube</a>
+    </nav>
+    <p>© 2026 Reciclap. Todos los derechos reservados.</p>
+  </div>
+</footer>
+</body>
+</html>
